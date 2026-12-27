@@ -11,7 +11,7 @@
   async function leerGif(bytes, maximo, alFotograma) {
     const firma = String.fromCharCode(...bytes.subarray(0, 6));
     if (firma !== 'GIF87a' && firma !== 'GIF89a') {
-      throw new Error('El archivo no es un GIF válido.');
+      throw new Error('gif-no-valido');
     }
 
     let pos = 6;
@@ -34,7 +34,7 @@
     const alto = u16();
     const indicadores = bytes[pos];
     pos += 3; // indicadores, color de fondo y proporción de píxel
-    if (!ancho || !alto) throw new Error('El GIF no tiene dimensiones válidas.');
+    if (!ancho || !alto) throw new Error('gif-no-valido');
     const paletaGlobal = indicadores & 0x80 ? leerPaleta(indicadores) : null;
 
     const lienzo = new Uint8ClampedArray(ancho * alto * 4);
@@ -100,7 +100,7 @@
       desecho = 0;
     }
 
-    if (!leidos) throw new Error('No se ha podido leer ningún fotograma del GIF.');
+    if (!leidos) throw new Error('gif-sin-fotogramas');
     return leidos;
   }
 

@@ -1,0 +1,14 @@
+html[lang="es"] body [lang="en"],
+html[lang="en"] body [lang="es"] { display: none !important; }
+
+.idiomas {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 1;
+  font: 0.85rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #666;
+}
+.idiomas a { color: #666; text-decoration: none; padding: 0.25rem; }
+.idiomas a:hover { text-decoration: underline; }
+.idiomas a[aria-current] { color: #222; font-weight: bold; }

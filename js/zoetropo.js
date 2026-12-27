@@ -223,7 +223,7 @@
 
   async function aPng(lienzo) {
     const blob = await new Promise((r) => lienzo.toBlob(r, 'image/png'));
-    if (!blob) throw new Error('El navegador no ha podido crear el PNG.');
+    if (!blob) throw new Error('png-fallido');
     // Se añade la resolución (bloque pHYs) para que se imprima a tamaño real.
     const trozo = new Uint8Array(21);
     const vista = new DataView(trozo.buffer);

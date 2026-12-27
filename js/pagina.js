@@ -2,6 +2,12 @@
 (function () {
   'use strict';
 
+  const ERRORES = {
+    'gif-no-valido': ['El archivo no es un GIF válido.', 'The file is not a valid GIF.'],
+    'gif-sin-fotogramas': ['No se ha podido leer ningún fotograma del GIF.', 'No frames could be read from the GIF.'],
+    otro: ['No se ha podido generar el zoótropo.', 'The zoetrope could not be made.'],
+  };
+
   const rpm = document.body.dataset.rpm;
   const formato = window.FORMATOS[rpm];
   const $ = (id) => document.getElementById(id);
@@ -17,6 +23,17 @@
     window.scrollTo(0, 0);
   }
 
+  // Se escriben los dos idiomas; el CSS muestra el activo.
+  function mostrarError(codigo) {
+    const textos = ERRORES[codigo] || ERRORES.otro;
+    $('error').replaceChildren(...['es', 'en'].map((idioma, i) => {
+      const span = document.createElement('span');
+      span.lang = idioma;
+      span.textContent = `❌ ${textos[i]}`;
+      return span;
+    }));
+  }
+
   function limpiar() {
     urls.forEach((u) => URL.revokeObjectURL(u));
     urls = [];
@@ -27,9 +44,7 @@
   $('formulario').addEventListener('submit', async (e) => {
     e.preventDefault();
     const boton = $('generar');
-    const texto = boton.value;
     boton.disabled = true;
-    boton.value = 'Procesando...';
     $('error').textContent = '';
     $('loading-overlay').style.display = 'flex';
     try {
@@ -37,7 +52,7 @@
       limpiar();
       urls = [URL.createObjectURL(png), URL.createObjectURL(pdf)];
       disco.style.backgroundImage = `url("${urls[0]}")`;
-      const nombre = `zoetropo-${rpm}-${Date.now()}`;
+      const nombre = `${document.documentElement.lang === 'en' ? 'zoetrope' : 'zoetropo'}-${rpm}-${Date.now()}`;
       $('descargar-png').href = urls[0];
       $('descargar-png').download = `${nombre}.png`;
       $('descargar-pdf').href = urls[1];
@@ -45,11 +60,10 @@
       mostrar(true);
     } catch (error) {
       console.error(error);
-      $('error').textContent = `❌ ${error.message}`;
+      mostrarError(error.message);
     } finally {
       $('loading-overlay').style.display = 'none';
       boton.disabled = false;
-      boton.value = texto;
     }
   });
 

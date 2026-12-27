@@ -2,28 +2,51 @@
 <html lang="es">
    <head>
       <meta charset="UTF-8">
-      <title>Zoetropunk 33rpm</title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title data-en="Zoetropunk 33rpm">Zoetropunk 33rpm</title>
+      <meta name="description" content="Crea un zoótropo imprimible para tus vinilos a partir de un GIF. / Make a printable zoetrope for your records from a GIF.">
+      <link rel="canonical" href="https://defectosespeciales.github.io/zoetropunk/zoetropunk33/">
       <link rel="icon" href="../favicon.ico" type="image/x-icon">
+      <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="Zoetropunk">
+      <meta property="og:title" content="Zoetropunk 33rpm">
+      <meta property="og:description" content="Crea un zoótropo imprimible para tus vinilos a partir de un GIF. / Make a printable zoetrope for your records from a GIF.">
+      <meta property="og:url" content="https://defectosespeciales.github.io/zoetropunk/zoetropunk33/">
+      <meta property="og:image" content="https://defectosespeciales.github.io/zoetropunk/img/zoetropunk-rrss.png">
+      <meta property="og:image:type" content="image/png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="Zoetropunk: 45 rpm / 33 rpm">
+      <meta property="og:locale" content="es_ES">
+      <meta property="og:locale:alternate" content="en_US">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Zoetropunk 33rpm">
+      <meta name="twitter:description" content="Crea un zoótropo imprimible para tus vinilos a partir de un GIF. / Make a printable zoetrope for your records from a GIF.">
+      <meta name="twitter:image" content="https://defectosespeciales.github.io/zoetropunk/img/zoetropunk-rrss.png">
+      <meta name="twitter:image:alt" content="Zoetropunk: 45 rpm / 33 rpm">
+      <link rel="stylesheet" href="../css/idioma.css">
+      <script src="../js/idioma.js"></script>
       <link rel="stylesheet" href="../css/pagina.css">
    </head>
    <body data-rpm="33">
+      <nav class="idiomas" aria-label="Idioma / Language"><a href="?lang=es" data-idioma="es" hreflang="es">ES</a> / <a href="?lang=en" data-idioma="en" hreflang="en">EN</a></nav>
       <main id="crear">
       <div class="columna izquierda">
          <div class="vinilo">
-            <img src="../img/33rpmv.png" alt="Vinilo decorativo">
+            <img src="../img/33rpmv.png" alt="Vinilo decorativo" data-en="Decorative record">
          </div>
       </div>
       <div class="columna-central">
          <img src="../img/33rpm-form.png" alt="Zoetropunk33">
          <form id="formulario">
-            <label for="gif">Selecciona un archivo GIF:</label>
+            <label for="gif"><span lang="es">Selecciona un archivo GIF:</span><span lang="en">Choose a GIF file:</span></label>
             <input type="file" name="gif" id="gif" accept="image/gif" required>
-            <input type="submit" id="generar" value="Generar Zoótropo para 12''">
+            <button type="submit" id="generar"><span lang="es">Generar Zoótropo para 12''</span><span lang="en">Make a 12'' zoetrope</span></button>
             <p id="error" role="alert"></p>
          </form>
       </div>
-      <div class="columna derecha">
+      <div class="columna derecha" lang="es">
          <h3 class="western">¿Qué es un Zoótropo?</h3>
          <p>Un zoótropo es un dispositivo de animación que crea la ilusión
             de movimiento al hacer girar rápidamente una secuencia de imágenes.
@@ -79,18 +102,71 @@
             Tu GIF se procesa en este navegador: no se sube a ningún servidor ni se almacena.
          </p>
       </div>
+      <div class="columna derecha" lang="en">
+         <h3>What is a zoetrope?</h3>
+         <p>A zoetrope is an animation device that creates the illusion of
+            movement by quickly spinning a sequence of images. This project
+            makes a circular template with 54 frames taken from your GIF,
+            ready to print and place on a turntable at 33 rpm.
+         </p>
+         <h3>What kind of GIF do you need?</h3>
+         <p>Choose an animated GIF:</p>
+         <ul>
+            <li>
+               <p><strong>Preferably square</strong>, so nothing is cut off when
+                  it is cropped to fit the circular strip.
+               </p>
+            </li>
+            <li>
+               <p><strong>No longer than 10 seconds</strong>.</p>
+            </li>
+            <li>
+               <p>The lighter and simpler the movement, the better it will suit
+                  the format.
+               </p>
+            </li>
+         </ul>
+         <h3>Why 54 frames?</h3>
+         <p>At 33.3 revolutions per minute, a record takes
+            <strong>1.8 seconds</strong> to complete a turn. If you place
+            <strong>54 images</strong> around the edge of the disc, when it spins:
+         </p>
+         <ul>
+            <li>
+               <p>You will see a <strong>moving image</strong> if you look at the
+                  zoetrope through a slit or under a strobe light.
+               </p>
+            </li>
+            <li>
+               <p>If you point a 30 fps camera at a single frame, the result will
+                  look <strong>still and sharp</strong>.
+               </p>
+            </li>
+         </ul>
+         <h3>I only have an MP4 or a MOV :(</h3>
+         <p>You can easily convert your video to GIF with services such as:</p>
+         <ul>
+            <li><a href="https://ezgif.com" target="_blank" rel="noopener noreferrer">ezgif.com</a></li>
+            <li><a href="https://cloudconvert.com" target="_blank" rel="noopener noreferrer">cloudconvert.com</a></li>
+            <li><a href="https://convertio.co" target="_blank" rel="noopener noreferrer">convertio.co</a></li>
+         </ul>
+         <p>Just keep it to around 10 seconds and, if possible, square.</p>
+         <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">
+            Your GIF is processed in this browser: it is not uploaded to any server or stored.
+         </p>
+      </div>
       </main>
 
       <main id="vista" hidden>
          <div class="cabecera">
-            <img src="../img/33rpmv.png" alt="Vinilo 12 pulgadas">
+            <img src="../img/33rpmv.png" alt="Vinilo 12 pulgadas" data-en="12-inch record">
             <img src="../img/33rpm-form.png" alt="33 RPM">
          </div>
          <div class="zoetrope" id="zoetrope"></div>
-         <button type="button" id="girar">Girar / Parar</button>
-         <a class="descarga" id="descargar-png">⬇️ Descargar PNG</a>
-         <a class="descarga" id="descargar-pdf">⬇️ Descargar PDF A4 con borde de corte</a>
-         <button type="button" id="otro">Crear otro</button>
+         <button type="button" id="girar"><span lang="es">Girar / Parar</span><span lang="en">Spin / Stop</span></button>
+         <a class="descarga" id="descargar-png">⬇️ <span lang="es">Descargar PNG</span><span lang="en">Download PNG</span></a>
+         <a class="descarga" id="descargar-pdf">⬇️ <span lang="es">Descargar PDF A4 con borde de corte</span><span lang="en">Download A4 PDF with cutting line</span></a>
+         <button type="button" id="otro"><span lang="es">Crear otro</span><span lang="en">Make another</span></button>
       </main>
 
       <div id="loading-overlay">

@@ -11,3 +11,9 @@ Es una web estática en JavaScript, sin dependencias. El GIF se procesa en el na
 - `js/pagina.js`: formulario y vista del resultado
 
 Para imprimir, usa el PDF a tamaño real (100 %, sin ajustar a la página).
+
+La web está en español e inglés: usa el idioma del navegador y se puede fijar con `?lang=es` o `?lang=en`.
+
+## English
+
+Make a printable zoetrope for your turntable from an animated GIF: 54 frames for 33 rpm or 40 for 45 rpm, as a PNG (300 dpi) or an A4 PDF with a cutting line. It is a static JavaScript site with no dependencies. The GIF is processed in the browser: it is not uploaded or stored. Print the PDF at actual size (100%).
