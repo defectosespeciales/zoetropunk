@@ -27,7 +27,7 @@
       <meta name="twitter:image:alt" content="Zoetropunk: 45 rpm / 33 rpm">
       <link rel="stylesheet" href="../css/idioma.css">
       <script src="../js/idioma.js"></script>
-      <link rel="stylesheet" href="../css/pagina.css">
+      <link rel="stylesheet" href="../css/pagina.css?v=2">
    </head>
    <body data-rpm="33">
       <nav class="idiomas" aria-label="Idioma / Language"><a href="?lang=es" data-idioma="es" hreflang="es">ES</a> / <a href="?lang=en" data-idioma="en" hreflang="en">EN</a></nav>
@@ -40,9 +40,12 @@
       <div class="columna-central">
          <img src="../img/33rpm-form.png" alt="Zoetropunk33">
          <form id="formulario">
+            <div class="campos">
             <label for="gif"><span lang="es">Selecciona un archivo GIF:</span><span lang="en">Choose a GIF file:</span></label>
             <input type="file" name="gif" id="gif" accept="image/gif" required>
             <button type="submit" id="generar"><span lang="es">Generar Zoótropo para 12''</span><span lang="en">Make a 12'' zoetrope</span></button>
+            </div>
+            <img id="previa" alt="Previsualización del GIF" data-en="GIF preview" hidden>
             <p id="error" role="alert"></p>
          </form>
       </div>
@@ -174,6 +177,6 @@
       </div>
       <script src="../js/gif.js"></script>
       <script src="../js/zoetropo.js"></script>
-      <script src="../js/pagina.js"></script>
+      <script src="../js/pagina.js?v=2"></script>
    </body>
 </html>

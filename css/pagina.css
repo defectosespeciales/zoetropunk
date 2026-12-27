@@ -25,13 +25,26 @@ body {
 form {
   background: #f9f9f9;
   border: 1px solid #ddd;
-  padding: 2rem;
+  /* La previsualización va a la derecha y los errores, debajo. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0.75rem 2rem 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   max-width: 100%;
 }
 label { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; display: block; }
+.campos { flex: 1 1 0; min-width: 0; }
 input[type="file"] { width: 100%; margin-bottom: 1.5rem; }
+.columna-central #previa {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  margin: 0;
+  object-fit: contain;
+}
 #generar {
   margin-top: 0;
   background-color: #222;
@@ -44,7 +57,7 @@ input[type="file"] { width: 100%; margin-bottom: 1.5rem; }
   transition: background-color 0.2s ease;
 }
 #generar:hover { background-color: #444; }
-#error { color: #b00020; font-size: 0.95rem; }
+#error { flex-basis: 100%; margin: 0; color: #b00020; font-size: 0.95rem; }
 #error:empty { display: none; }
 .vinilo img { width: 343px; }
 [data-rpm="45"] .vinilo img { width: 200px; padding: 10px; }

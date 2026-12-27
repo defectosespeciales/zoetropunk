@@ -12,7 +12,9 @@
   const formato = window.FORMATOS[rpm];
   const $ = (id) => document.getElementById(id);
   const disco = $('zoetrope');
+  const previa = $('previa');
   let urls = [];
+  let urlPrevia = '';
 
   disco.style.width = `${formato.diametroCm}cm`;
   disco.style.animationDuration = `${formato.segundosVuelta}s`;
@@ -40,6 +42,23 @@
     disco.classList.remove('rotating');
     disco.style.backgroundImage = '';
   }
+
+  // Enseña el GIF elegido junto al formulario, antes de generar nada.
+  function previsualizar() {
+    const archivo = $('gif').files[0];
+    URL.revokeObjectURL(urlPrevia);
+    urlPrevia = archivo ? URL.createObjectURL(archivo) : '';
+    previa.hidden = true;
+    $('error').textContent = '';
+    if (archivo) previa.src = urlPrevia;
+    else previa.removeAttribute('src');
+  }
+  previa.addEventListener('load', () => { previa.hidden = false; });
+  previa.addEventListener('error', () => {
+    if (urlPrevia && previa.src === urlPrevia) mostrarError('gif-no-valido');
+  });
+  $('gif').addEventListener('change', previsualizar);
+  previsualizar(); // algunos navegadores conservan el archivo al recargar
 
   $('formulario').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -71,6 +90,7 @@
   $('otro').addEventListener('click', () => {
     limpiar();
     $('formulario').reset();
+    previsualizar();
     mostrar(false);
   });
 })();
