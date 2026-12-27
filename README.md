@@ -17,3 +17,7 @@ La web está en español e inglés: usa el idioma del navegador y se puede fijar
 ## English
 
 Make a printable zoetrope for your turntable from an animated GIF: 54 frames for 33 rpm or 40 for 45 rpm, as a PNG (300 dpi) or an A4 PDF with a cutting line. It is a static JavaScript site with no dependencies. The GIF is processed in the browser: it is not uploaded or stored. Print the PDF at actual size (100%).
+
+---
+
+© DFX 2026. Todos los derechos reservados. All rights reserved. Consulta / See [LICENSE](LICENSE).
