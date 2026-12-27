@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+   <head>
+      <meta charset="UTF-8">
+      <title>Zoetropunk 33rpm</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="icon" href="../favicon.ico" type="image/x-icon">
+      <link rel="stylesheet" href="../css/pagina.css">
+   </head>
+   <body data-rpm="33">
+      <main id="crear">
+      <div class="columna izquierda">
+         <div class="vinilo">
+            <img src="../img/33rpmv.png" alt="Vinilo decorativo">
+         </div>
+      </div>
+      <div class="columna-central">
+         <img src="../img/33rpm-form.png" alt="Zoetropunk33">
+         <form id="formulario">
+            <label for="gif">Selecciona un archivo GIF:</label>
+            <input type="file" name="gif" id="gif" accept="image/gif" required>
+            <input type="submit" id="generar" value="Generar Zoótropo para 12''">
+            <p id="error" role="alert"></p>
+         </form>
+      </div>
+      <div class="columna derecha">
+         <h3 class="western">¿Qué es un Zoótropo?</h3>
+         <p>Un zoótropo es un dispositivo de animación que crea la ilusión
+            de movimiento al hacer girar rápidamente una secuencia de imágenes.
+            Este proyecto genera una plantilla circular con 54 fotogramas
+            extraídos de tu GIF, lista para imprimirse y montarse sobre un
+            tocadiscos a 33 rpm.
+         </p>
+         <h3 class="western">¿Qué tipo de GIF necesitas?</h3>
+         <p>Elige un archivo GIF animado:</p>
+         <ul>
+            <li>
+               <p><strong>Preferiblemente cuadrado</strong>, para evitar cortes
+                  al recortarlo en forma de tira circular.
+               </p>
+            </li>
+            <li>
+               <p>De <strong>no más de 10 segundos</strong> de duración.</p>
+            </li>
+            <li>
+               <p>Cuanto más ligero y simple el movimiento, mejor se adaptará
+                  al formato.
+               </p>
+            </li>
+         </ul>
+         <h3 class="western">¿Por qué 54 fotogramas?</h3>
+         <p>A 33,3 revoluciones por minuto, un disco tarda <strong>1,8 segundos</strong>
+            en dar una vuelta. Si colocas <strong>54 imágenes</strong> en el
+            borde del disco, al girar:
+         </p>
+         <ul>
+            <li>
+               <p>Verás una <strong>imagen animada</strong> si observas el
+                  zoótropo a través de una rendija o usando luz estroboscópica.
+               </p>
+            </li>
+            <li>
+               <p>Si apuntas una cámara a 30fps a un solo fotograma, el
+                  resultado parecerá <strong>estacionario y nítido</strong>.
+               </p>
+            </li>
+         </ul>
+         <h3 class="western">Solo tengo un MP4 o un MOV :(</h3>
+         <p>Puedes convertir fácilmente tu video a GIF usando servicios como:</p>
+         <ul>
+            <li><a href="https://ezgif.com" target="_blank" rel="noopener noreferrer">ezgif.com</a></li>
+            <li><a href="https://cloudconvert.com" target="_blank" rel="noopener noreferrer">cloudconvert.com</a></li>
+            <li><a href="https://convertio.co" target="_blank" rel="noopener noreferrer">convertio.co</a></li>
+         </ul>
+         <p>Solo asegúrate de mantener la duración en torno a 10 segundos y
+            un formato cuadrado si es posible.
+         </p>
+         <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">
+            Tu GIF se procesa en este navegador: no se sube a ningún servidor ni se almacena.
+         </p>
+      </div>
+      </main>
+
+      <main id="vista" hidden>
+         <div class="cabecera">
+            <img src="../img/33rpmv.png" alt="Vinilo 12 pulgadas">
+            <img src="../img/33rpm-form.png" alt="33 RPM">
+         </div>
+         <div class="zoetrope" id="zoetrope"></div>
+         <button type="button" id="girar">Girar / Parar</button>
+         <a class="descarga" id="descargar-png">⬇️ Descargar PNG</a>
+         <a class="descarga" id="descargar-pdf">⬇️ Descargar PDF A4 con borde de corte</a>
+         <button type="button" id="otro">Crear otro</button>
+      </main>
+
+      <div id="loading-overlay">
+         <img src="../img/loading.gif" alt="Procesando..." />
+      </div>
+      <script src="../js/gif.js"></script>
+      <script src="../js/zoetropo.js"></script>
+      <script src="../js/pagina.js"></script>
+   </body>
+</html>

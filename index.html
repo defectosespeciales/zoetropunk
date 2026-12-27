@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="generator" content="DFX" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Crea un zoótropo descargable e imprimible para tus vinilos y singles favoritos"
+    />
+    <title>Zoetropunk</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <style>
+          html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .contenedor {
+            display: grid;
+            grid-template-columns: auto auto;
+            grid-template-rows: auto auto;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            max-width: 90vw;
+            max-height: 90vh;
+            box-sizing: border-box;
+          }
+
+          .fila-arriba {
+            grid-column: 1 / span 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .celda {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+          }
+
+          .celda img,
+          .fila-arriba img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            max-width: 64vw;
+            max-height: 40vh;
+          }
+
+          @media (max-width: 768px) {
+            .celda img,
+            .fila-arriba img {
+              max-width: 80vw;
+              max-height: 30vh;
+            }
+          }
+
+          @media (max-width: 480px) {
+            .contenedor {
+              grid-template-columns: 1fr;
+              grid-template-rows: auto auto auto;
+            }
+
+            .fila-arriba {
+              grid-column: 1;
+            }
+
+            .celda img,
+            .fila-arriba img {
+              max-width: 90vw;
+              max-height: 30vh;
+            }
+      .celda {
+          padding: 20px;
+      }
+      .celda img {
+    max-width: 130px;
+}
+          }
+    </style>
+  </head>
+  <body>
+    <div class="contenedor">
+      <div class="fila-arriba">
+        <img src="img/zoetropunk.png" alt="Zoetropunk" />
+      </div>
+      <div class="celda">
+        <a
+          target="_blank"
+          href="zoetropunk45/index.html"
+          ><img src="img/45rpm.png" alt="45rpm"
+        /></a>
+      </div>
+      <div class="celda">
+        <a
+          target="_blank"
+          href="zoetropunk33/index.html"
+          ><img src="img/33rpmv.png" alt="33rpm"
+        /></a>
+      </div>
+    </div>
+  </body>
+</html>

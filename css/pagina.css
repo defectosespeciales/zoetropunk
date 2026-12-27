@@ -1,0 +1,108 @@
+[hidden] { display: none !important; }
+
+body {
+  background-color: #ffffff;
+  color: #222;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
+}
+
+/* --- Formulario --- */
+#crear {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem;
+  font-size: smaller;
+}
+.columna { flex: 1; max-width: 343px; text-align: center; }
+.izquierda { width: auto; display: contents; }
+.derecha { text-align: left; max-width: 33%; }
+.columna-central { max-width: 400px; flex: 1.5; }
+.columna-central img { max-width: 100%; height: auto; margin-bottom: 1rem; }
+form {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  max-width: 100%;
+}
+label { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; display: block; }
+input[type="file"] { width: 100%; margin-bottom: 1.5rem; }
+input[type="submit"] {
+  background-color: #222;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+input[type="submit"]:hover { background-color: #444; }
+#error { color: #b00020; font-size: 0.95rem; }
+#error:empty { display: none; }
+.vinilo img { width: 343px; }
+[data-rpm="45"] .vinilo img { width: 200px; padding: 10px; }
+
+#loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+#loading-overlay img { max-width: 220px; }
+
+/* --- Resultado --- */
+#vista {
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 1rem auto;
+}
+#vista .cabecera img { height: 75px; }
+.zoetrope {
+  margin: 2rem auto;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-size: cover;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.rotating { animation: spin 1.8s linear infinite; }
+button {
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  background-color: #333;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover { background-color: #555; }
+.descarga { display: block; margin-top: 1.5rem; font-size: 1rem; color: #0077cc; text-decoration: none; }
+.descarga:hover { text-decoration: underline; }
+#otro { margin-top: 2rem; }
+
+@media (max-width: 900px) {
+  #crear { flex-direction: column; }
+  .columna, .columna-central { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  #vista { padding: 1rem; }
+  .vinilo { text-align: center; margin: auto; }
+  .vinilo img, [data-rpm="45"] .vinilo img { width: 100%; padding: 0; }
+}
